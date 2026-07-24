@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avocado — кафе и кофейня</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1c1611;
+    --bg-panel: #241c16;
+    --bg-panel-2: #2c221a;
+    --text: #f3ece0;
+    --text-muted: #a99a89;
+    --green: #9caa4a;
+    --green-dim: #6f7a3c;
+    --amber: #cf9a4c;
+    --amber-dim: #8f6a34;
+    --line: rgba(243,236,224,0.12);
+    --line-strong: rgba(243,236,224,0.22);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--amber); color:var(--bg); }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--green);
+    display:flex;
+    align-items:center;
+    gap:0.6em;
+  }
+  .eyebrow::before{
+    content:'';
+    width:16px; height:1px;
+    background:var(--green);
+    display:inline-block;
+  }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  :focus-visible{ outline:2px solid var(--amber); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(28,22,17,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 0;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:1.3rem;
+    font-weight:700;
+    letter-spacing:0.02em;
+  }
+  .logo span{ color:var(--green); }
+  .nav-links{
+    display:flex; gap:36px;
+    font-size:0.92rem;
+    color:var(--text-muted);
+  }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-cta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    border:1px solid var(--line-strong);
+    padding:9px 18px;
+    border-radius:2px;
+    transition:border-color .2s, color .2s;
+  }
+  .nav-cta:hover{ border-color:var(--amber); color:var(--amber); }
+  .nav-mobile-hide{ display:flex; }
+  @media (max-width:760px){
+    .nav-mobile-hide{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:88px 0 60px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:40px;
+    align-items:center;
+  }
+  @media (max-width:900px){
+    .hero-grid{ grid-template-columns:1fr; }
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5.2vw, 4.1rem);
+    line-height:1.04;
+    margin:18px 0 24px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--amber);
+  }
+  .hero p{
+    color:var(--text-muted);
+    font-size:1.08rem;
+    max-width:46ch;
+    margin-bottom:32px;
+  }
+  .cta-row{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    padding:14px 26px;
+    border-radius:2px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:transform .2s, background .2s, border-color .2s;
+  }
+  .btn-primary{
+    background:var(--amber);
+    color:#1c1611;
+    border:1px solid var(--amber);
+    font-weight:500;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{
+    border:1px solid var(--line-strong);
+    color:var(--text);
+  }
+  .btn-ghost:hover{ border-color:var(--green); color:var(--green); }
+
+  /* roast curve svg */
+  .curve-box{
+    position:relative;
+    border:1px solid var(--line);
+    background:var(--bg-panel);
+    border-radius:4px;
+    padding:24px 20px 18px;
+  }
+  .curve-box .cap{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    color:var(--text-muted);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:6px;
+  }
+  .curve-box svg{ width:100%; height:auto; }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{ padding:96px 0; border-top:1px solid var(--line); }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(1.9rem, 3.4vw, 2.6rem); margin-top:14px; }
+  .section-head p{ color:var(--text-muted); margin-top:14px; font-size:1.02rem; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns: 0.9fr 1.1fr; gap:64px; align-items:start;
+  }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; gap:36px; } }
+  .about-grid p{ color:var(--text-muted); margin-bottom:18px; font-size:1.02rem; }
+  .stat-row{ display:flex; gap:40px; margin-top:32px; flex-wrap:wrap; }
+  .stat b{
+    font-family:'Fraunces', serif; font-size:2rem; display:block; color:var(--green);
+  }
+  .stat span{ font-size:0.82rem; color:var(--text-muted); }
+
+  /* ---------- DISHES ---------- */
+  .dish-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:28px;
+  }
+  @media (max-width:900px){ .dish-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:620px){ .dish-grid{ grid-template-columns:1fr; } }
+  .dish-card{
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+    background:var(--bg-panel);
+    transition:border-color .2s, transform .2s;
+  }
+  .dish-card:hover{ border-color:var(--line-strong); transform:translateY(-3px); }
+  .dish-photo{
+    width:100%; height:210px;
+    object-fit:cover;
+    display:block;
+  }
+  .dish-body{ padding:20px 20px 22px; }
+  .dish-body .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.66rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--green);
+    margin-bottom:8px;
+    display:block;
+  }
+  .dish-body h3{ font-size:1.1rem; margin-bottom:6px; }
+  .dish-body p{ color:var(--text-muted); font-size:0.9rem; margin-bottom:14px; }
+  .dish-body .price{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--amber);
+    font-size:0.95rem;
+  }
+
+  /* ---------- COFFEE (compact) ---------- */
+  .coffee-list{ border-top:1px solid var(--line); }
+  .coffee-item{
+    display:grid;
+    grid-template-columns: 1.6fr 1fr 90px;
+    gap:20px;
+    align-items:center;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+  }
+  @media (max-width:600px){
+    .coffee-item{ grid-template-columns:1fr; gap:4px; padding:16px 0; }
+  }
+  .coffee-item h3{ font-size:1.02rem; font-weight:600; }
+  .coffee-item .origin{ color:var(--text-muted); font-size:0.85rem; }
+  .coffee-item .roast-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--amber);
+  }
+  .coffee-item .price{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.95rem;
+    text-align:right;
+    color:var(--text);
+  }
+
+  /* ---------- VISIT ---------- */
+  .visit{
+    display:grid; grid-template-columns:1fr 1fr; gap:56px;
+  }
+  @media (max-width:860px){ .visit{ grid-template-columns:1fr; gap:36px; } }
+  .visit-block h3{ font-size:1.3rem; margin-bottom:16px; }
+  .hours-table{ width:100%; border-collapse:collapse; }
+  .hours-table td{
+    padding:10px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.95rem;
+  }
+  .hours-table td:last-child{
+    text-align:right;
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--text-muted);
+  }
+  .map-box{
+    border:1px solid var(--line);
+    border-radius:4px;
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0/32px 32px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/32px 32px,
+      var(--bg-panel);
+    min-height:280px;
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .map-box .pin{
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .map-box .dot{
+    width:14px; height:14px; border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 0 6px rgba(207,154,76,0.18);
+  }
+  .map-box span{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--text-muted); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:48px 0 36px;
+  }
+  .footer-grid{
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;
+  }
+  .footer-grid .logo{ margin-bottom:8px; }
+  .footer-grid p{ color:var(--text-muted); font-size:0.85rem; max-width:34ch; }
+  .footer-links{ display:flex; gap:24px; font-size:0.88rem; color:var(--text-muted); }
+  .footer-links a:hover{ color:var(--text); }
+  .footer-bottom{
+    margin-top:36px; padding-top:20px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">AVOCA<span>DO</span></div>
+      <div class="nav-links nav-mobile-hide">
+        <a href="#about">О нас</a>
+        <a href="#food">Кухня</a>
+        <a href="#coffee">Кофе</a>
+        <a href="#visit">Как добраться</a>
+      </div>
+      <a class="nav-cta" href="#visit">Построить маршрут</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" style="border-top:none; padding-top:70px;">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Кофейня и кухня</div>
+        <h1>Завтрак, обед <br>и <em>чашка кофе</em> — <br>всё в своём ритме</h1>
+        <p>Домашняя кухня и кофе собственной обжарки в одном небольшом зале. Готовим свежее каждое утро — от завтраков до обеда.</p>
+        <div class="cta-row">
+          <a href="#food" class="btn btn-primary">Смотреть блюда →</a>
+          <a href="#visit" class="btn btn-ghost">Часы работы</a>
+        </div>
+      </div>
+      <div class="curve-box">
+        <div class="cap"><span>Собственная обжарка</span><span>09:42</span></div>
+        <svg viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="roastGrad" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#9caa4a"/>
+              <stop offset="0.55" stop-color="#c2a24f"/>
+              <stop offset="1" stop-color="#cf9a4c"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(243,236,224,0.08)" stroke-width="1">
+            <line x1="0" y1="40" x2="420" y2="40"/>
+            <line x1="0" y1="90" x2="420" y2="90"/>
+            <line x1="0" y1="140" x2="420" y2="140"/>
+            <line x1="0" y1="190" x2="420" y2="190"/>
+          </g>
+          <path d="M10 195 C 90 190, 140 165, 180 120 C 210 85, 230 60, 270 45 C 310 32, 360 24, 410 18"
+                stroke="url(#roastGrad)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="180" cy="120" r="4" fill="#9caa4a"/>
+          <circle cx="270" cy="45" r="4" fill="#cf9a4c"/>
+        </svg>
+        <div class="cap" style="margin-top:8px;"><span>зелёное зерно</span><span>готово к помолу</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="eyebrow">О месте</div>
+        <h2 style="margin-top:14px;">Кофе — это ремесло, а не напиток</h2>
+      </div>
+      <div>
+        <p>Готовим небольшое меню каждый день с нуля — завтраки, боулы, сэндвичи на закваске. Свежие продукты закупаем с утра, поэтому меню иногда чуть меняется в зависимости от того, что нашли на рынке.</p>
+        <p>Кофе жарим сами, в зале, маленькими партиями — это часть атмосферы места, но не главная причина зайти. Главная причина — тарелка перед вами.</p>
+        <div class="stat-row">
+          <div class="stat"><b>2019</b><span>год открытия</span></div>
+          <div class="stat"><b>12</b><span>блюд в меню</span></div>
+          <div class="stat"><b>7:00</b><span>открываем на завтрак</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOD -->
+  <section id="food">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Кухня</div>
+        <h2>Что готовим сегодня</h2>
+        <p>Небольшое меню, которое меняется по сезону. Вот что чаще всего на столах прямо сейчас.</p>
+      </div>
+
+      <div class="dish-grid">
+        <div class="dish-card">
+          <img class="dish-photo" src="https://images.unsplash.com/photo-1761027101409-fa96d88349c7?fm=jpg&q=80&w=800&auto=format&fit=crop" alt="Тост с авокадо и яйцом-пашот">
+          <div class="dish-body">
+            <span class="tag">Завтрак</span>
+            <h3>Тост с авокадо</h3>
+            <p>Закваска, яйцо-пашот, чили-масло, микрозелень</p>
+            <span class="price">420 ₽</span>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img class="dish-photo" src="https://images.unsplash.com/photo-1573405618462-1a85b3ac7bac?fm=jpg&q=80&w=800&auto=format&fit=crop" alt="Панкейки с ягодами и кленовым сиропом">
+          <div class="dish-body">
+            <span class="tag">Завтрак</span>
+            <h3>Панкейки на рикотте</h3>
+            <p>Свежие ягоды, кленовый сироп, сливочное масло</p>
+            <span class="price">390 ₽</span>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img class="dish-photo" src="https://images.unsplash.com/photo-1725883691833-97103ecd582a?fm=jpg&q=80&w=800&auto=format&fit=crop" alt="Гранола с йогуртом и ягодами">
+          <div class="dish-body">
+            <span class="tag">Лёгкое</span>
+            <h3>Гранола с йогуртом</h3>
+            <p>Домашняя гранола, греческий йогурт, сезонные ягоды</p>
+            <span class="price">340 ₽</span>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img class="dish-photo" src="https://images.unsplash.com/photo-1638740531453-9b02a1eeb0c0?fm=jpg&q=80&w=800&auto=format&fit=crop" alt="Сэндвич на закваске с салатом">
+          <div class="dish-body">
+            <span class="tag">Обед</span>
+            <h3>Сэндвич с лососем</h3>
+            <p>Закваска, копчёный лосось, крем-сыр, зелень, салат в подачу</p>
+            <span class="price">480 ₽</span>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img class="dish-photo" src="https://images.unsplash.com/photo-1768326119231-bf064c1b8fdf?fm=jpg&q=80&w=800&auto=format&fit=crop" alt="Боул с тунцом, авокадо и эдамаме">
+          <div class="dish-body">
+            <span class="tag">Обед</span>
+            <h3>Поке-боул с тунцом</h3>
+            <p>Рис, тунец, авокадо, эдамаме, кунжутная заправка</p>
+            <span class="price">520 ₽</span>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-body" style="padding-top:24px;">
+            <span class="tag">Каждый день новое</span>
+            <h3>Плюс — суп и десерт дня</h3>
+            <p>Спрашивайте у бариста: каждый день варим один суп и печём один десерт — то, что получилось лучше всего этим утром.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COFFEE (compact) -->
+  <section id="coffee">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Кофе</div>
+        <h2>Обжариваем сами, в зале</h2>
+        <p>Короткая ротация — три сорта, чтобы каждый был хорош, а не просто «ещё один в списке».</p>
+      </div>
+
+      <div class="coffee-list">
+        <div class="coffee-item">
+          <div>
+            <h3>Эфиопия Иргачеффе</h3>
+            <div class="origin">Цветочные, цитрусовые тона</div>
+          </div>
+          <div class="roast-label">Светлая обжарка</div>
+          <div class="price">280 ₽</div>
+        </div>
+        <div class="coffee-item">
+          <div>
+            <h3>Колумбия Уила</h3>
+            <div class="origin">Карамель, красное яблоко</div>
+          </div>
+          <div class="roast-label">Средняя обжарка</div>
+          <div class="price">260 ₽</div>
+        </div>
+        <div class="coffee-item">
+          <div>
+            <h3>Бразилия Серрадо</h3>
+            <div class="origin">Орех, тёмный шоколад</div>
+          </div>
+          <div class="roast-label">Тёмная обжарка</div>
+          <div class="price">240 ₽</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit">
+    <div class="wrap visit">
+      <div class="visit-block">
+        <div class="eyebrow">Часы работы</div>
+        <h3 style="margin-top:14px;">Открыты каждый день</h3>
+        <table class="hours-table">
+          <tr><td>Понедельник — пятница</td><td>08:00 — 21:00</td></tr>
+          <tr><td>Суббота — воскресенье</td><td>09:00 — 22:00</td></tr>
+          <tr><td>Обжарка в зале</td><td>вт / чт / сб</td></tr>
+        </table>
+      </div>
+      <div class="visit-block">
+        <div class="eyebrow">Адрес</div>
+        <h3 style="margin-top:14px;">Найти нас просто</h3>
+        <div class="map-box">
+          <div class="pin">
+            <div class="dot"></div>
+            <span>Жанаозен, 3мкр, 29</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">AVOCA<span>DO</span></div>
+        <p>Кафе и кофейня. Домашняя кухня и кофе собственной обжарки в одном небольшом зале.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">О нас</a>
+        <a href="#food">Кухня</a>
+        <a href="#coffee">Кофе</a>
+        <a href="#visit">Адрес</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AVOCADO</span>
+      <span>Жанаозен, 3мкр, 29</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
